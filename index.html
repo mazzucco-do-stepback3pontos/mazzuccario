@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabela de Vendas</title>
+</head>
+<body>
+        <script>
+        const dadosVendas = {
+            cabecalho: ["Produto", "Vendas Norte", "Vendas Sul", "Vendas Leste", "Vendas Oeste", "Total"],
+            produtos: [
+            { nome: "PC", valores: [500, 250, 100, 150, 1000] },
+            { nome: "CELULAR", valores: [200, 300, 200, 50, 750] },
+            { nome: "LAPTOP", valores: [150, 100, 200, 500, 950] },
+            { nome: "TABLET", valores: [150, 500, 300, 300, 1250] }
+            ]
+        };
+        function exibeTabela() {
+            document.write("<table border=1>");
+            document.write("<tr>");
+            for (let i in dadosVendas.cabecalho) {
+                document.write("<th>" + dadosVendas.cabecalho[i] + "</th>");
+            }
+            document.write("</tr>");
+            for (let i in dadosVendas.produtos) {
+                document.write("<tr>");
+                document.write("<td>" + dadosVendas.produtos[i].nome + "</td>");
+                for (let j in dadosVendas.produtos[i].valores) {
+                    document.write("<td>" + dadosVendas.produtos[i].valores[j] + "</td>");
+                }
+                document.write("</tr>");
+            }
+            document.write("</table>");
+        }
+        exibeTabela();
+         </script>
+</body>
+</html>
